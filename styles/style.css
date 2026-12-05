@@ -1,5 +1,253 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  position: relative;
+  min-block-size: 100vh;
+  overflow-x: hidden;
+  background-color: var(--page-background);
+  color: var(--main-text-color);
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 100vh;
+  padding: 20px;
+}
+
+.header::before,
+.header::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border-color: var(--accent-color);
+  pointer-events: none;
+}
+
+.header::before {
+  top: 20px;
+  right: 20px;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+}
+
+.header::after {
+  bottom: 20px;
+  left: 20px;
+  border-block-end: 1px solid;
+  border-inline-start: 1px solid;
+}
+
+.header__theme-menu {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header__theme-menu-list {
+  display: flex;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  padding: 5px 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--button-text-color);
+  font-size: 18px;
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--button-hover-background);
+}
+
+.header__theme-menu-button:focus-visible {
+  outline: none;
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.header__title {
+  margin-block: 0 30px;
+}
+
+.intro__title {
+  color: var(--title-color);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 0.85;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__description {
+  display: grid;
+  gap: 10px;
+  max-width: 600px;
+  margin-inline-start: auto;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.header__description p:first-child {
+  color: var(--heading-color);
+  font-weight: 700;
+}
+
+.main {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 40px var(--page-padding);
+}
+
+.content-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  margin-block-end: 80px;
+}
+
+.section-title {
+  color: var(--heading-color);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.content-section__articles {
+  display: grid;
+  gap: 30px;
+}
+
+.article-title {
+  margin-block-end: 10px;
+  background-color: var(--accent-color);
+  color: var(--page-background);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.content-section article p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Галерея */
+
+.gallery {
+  margin-block-start: 80px;
+}
+
+.gallery .section-title {
+  margin-block-end: 20px;
+}
+
+.gallery__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 220px);
+  gap: 20px;
+}
+
+.gallery__list img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__list img:nth-child(1) {
+  grid-column: span 2;
+}
+
+.gallery__list img:nth-child(2) {
+  grid-row: span 2;
+}
+
+.gallery__list img:nth-child(3) {
+  grid-row: span 2;
+}
+
+.gallery__list img:nth-child(4) {
+  grid-column: span 2;
+}
+
+.gallery__list img:nth-child(5) {
+  grid-column: span 2;
+}
+
+@media (width <= 767px) {
+  .content-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .header__description {
+    margin-inline-start: 0;
+  }
+
+  .intro__title {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .gallery__list {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 10px;
+  }
+
+  .gallery__list img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .gallery__list img:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (width >= 768px) {
+  .header {
+    padding: 30px;
+  }
+
+  .header__theme-menu {
+    top: 50%;
+    right: 20px;
+    left: auto;
+    transform: translateY(-50%);
+  }
+
+  .header__theme-menu-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .main {
+    padding: 60px 30px;
+  }
+
+  .gallery__list {
+    grid-template-rows: repeat(3, 180px);
+  }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    right: 30px;
+  }
+
+  .gallery__list {
+    grid-template-rows: repeat(3, 250px);
+  }
 }

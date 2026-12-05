@@ -2,28 +2,21 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-
     <title>Сложно сосредоточиться</title>
 
-    <!-- Иконки сайта -->
     <link rel="icon" href="./images/favicon.ico" sizes="any" />
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
 
-    <!-- Шрифты -->
     <link rel="stylesheet" href="./fonts/fonts.css" />
-
-    <!-- Стили -->
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/globals.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/dark.css" />
     <link rel="stylesheet" href="./styles/light.css" />
 
-    <!-- Скрипт переключения тем -->
     <script src="./scripts/script.js"></script>
   </head>
 
@@ -31,32 +24,82 @@
     <header class="header decorated-zone">
       <nav class="header__theme-menu">
         <ul class="header__theme-menu-list">
-          <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_type_light"
-            >
-              День
-            </button>
+          <li>
+            <button class="header__theme-menu-button header__theme-menu-button_type_light" type="button">День</button>
           </li>
-
-          <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto"
-              disabled
-            >
-              Авто
-            </button>
+          <li>
+            <button class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto" type="button" disabled>Авто</button>
           </li>
-
-          <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_type_dark"
-            >
-              Неон
-            </button>
+          <li>
+            <button class="header__theme-menu-button header__theme-menu-button_type_dark" type="button">Неон</button>
           </li>
         </ul>
       </nav>
+
+      <div class="header__title">
+        <h1 class="intro__title">Сложно сосредоточиться</h1>
+      </div>
+
+      <div class="header__description">
+        <p>Почему так сложно сосредоточиться?</p>
+        <p>Многозадачность, уведомления и постоянный поток информации мешают нам удерживать внимание.</p>
+      </div>
     </header>
+
+    <main class="main">
+      <section class="content-section">
+        <h2 class="section-title">Почему сложно сосредоточиться</h2>
+
+        <div class="content-section__articles">
+          <article>
+            <h3 class="article-title">Многозадачность</h3>
+            <p>Кажется, что делать несколько дел одновременно — хороший способ всё успеть. Но мозг постоянно переключается между задачами, и на это уходит энергия.</p>
+          </article>
+
+          <article>
+            <h3 class="article-title">Дофаминовые ловушки</h3>
+            <p>Уведомления, короткие видео и бесконечная лента отвлекают внимание. Мозгу становится сложнее удерживаться на одной задаче.</p>
+          </article>
+
+          <article>
+            <h3 class="article-title">Постоянные отвлечения</h3>
+            <p>Даже короткое отвлечение может нарушить рабочий ритм. После него нужно время, чтобы снова погрузиться в дело.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-title">Как концентрироваться лучше</h2>
+
+        <div class="content-section__articles">
+          <article>
+            <h3 class="article-title">Планируйте задачи</h3>
+            <p>Разделяйте большие дела на небольшие шаги. Так проще начать работу и удерживать внимание на одном действии.</p>
+          </article>
+
+          <article>
+            <h3 class="article-title">Убирайте отвлекающие факторы</h3>
+            <p>На время работы отключайте лишние уведомления и оставляйте открытыми только нужные вкладки.</p>
+          </article>
+
+          <article>
+            <h3 class="article-title">Делайте перерывы</h3>
+            <p>Небольшие перерывы помогают переключиться и вернуться к задаче со свежим вниманием.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <h2 class="section-title">Моменты сосредоточенности</h2>
+
+        <div class="gallery__list">
+          <img src="./images/sunset.png" alt="Закатное небо" loading="lazy" />
+          <img src="./images/ice-cream.png" alt="Мороженое" loading="lazy" />
+          <img src="./images/tape.png" alt="Аудиокассета" loading="lazy" />
+          <img src="./images/books.png" alt="Книги" loading="lazy" />
+          <img src="./images/street.png" alt="Городская улица" loading="lazy" />
+        </div>
+      </section>
+    </main>
   </body>
 </html>
